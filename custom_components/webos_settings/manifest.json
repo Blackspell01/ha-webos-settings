@@ -1,0 +1,12 @@
+{
+  "domain": "webos_settings",
+  "name": "LG webOS Settings",
+  "version": "1.0.0",
+  "config_flow": true,
+  "dependencies": ["webostv"],
+  "codeowners": ["@Blackspell01"],
+  "requirements": [],
+  "documentation": "https://github.com/Blackspell01/ha-webos-settings",
+  "iot_class": "local_push",
+  "homeassistant": "2024.1.0"
+}

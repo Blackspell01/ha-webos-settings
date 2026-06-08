@@ -1,0 +1,17 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "LG webOS Settings",
+        "description": "Select the webOS TV media player entity to control.",
+        "data": {
+          "tv_entity": "TV Entity"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This TV is already configured.",
+      "no_webostv_found": "No LG webOS TV integration found. Please set up the webOS TV integration first."
+    }
+  }
+}
