@@ -3,7 +3,7 @@ import logging
 
 from homeassistant.components.webostv import DOMAIN as WEBOSTV_DOMAIN
 from homeassistant.core import HomeAssistant, callback, Event
-from homeassistant.helpers import device_registry as dr, entity_registry as er
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.event import async_track_state_change_event
 from homeassistant.helpers.storage import Store
@@ -69,14 +69,14 @@ class WebOSSettingsCoordinator(DataUpdateCoordinator[dict]):
 
     @property
     def device_info(self) -> DeviceInfo | None:
-        ent_reg = er.async_get(self.hass)
-        entry = ent_reg.async_get(self.tv_entity)
-        if entry and entry.device_id:
-            dev_reg = dr.async_get(self.hass)
-            device = dev_reg.async_get(entry.device_id)
-            if device:
-                return DeviceInfo(identifiers=device.identifiers)
-        return None
+        entry = er.async_get(self.hass).async_get(self.tv_entity)
+        if entry is None or entry.device_id is None:
+            return None
+        return DeviceInfo(
+            identifiers={("webos_settings", self.tv_entity)},
+            via_device_id=entry.device_id,
+            name="LG webOS Settings",
+        )
 
     async def _async_update_data(self) -> dict:
         client = self._get_client()
