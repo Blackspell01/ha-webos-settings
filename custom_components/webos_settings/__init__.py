@@ -1,11 +1,9 @@
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
-from homeassistant.exceptions import ConfigEntryNotReady
 
 from .coordinator import WebOSSettingsCoordinator
 
-DOMAIN = "webos_settings"
-PLATFORMS = ["light", "select", "switch"]
+PLATFORMS = ["light", "select", "switch", "button"]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:

@@ -10,20 +10,19 @@ from .coordinator import WebOSSettingsCoordinator
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
     coordinator = entry.runtime_data
     async_add_entities([
-        WebOSPictureSelect(coordinator, "pictureMode", "Picture Mode"),
-        WebOSPictureSelect(coordinator, "peakBrightness", "Peak Brightness"),
+        WebOSPictureModeSelect(coordinator),
+        WebOSPeakBrightnessSelect(coordinator),
         WebOSSoundSelect(coordinator),
     ])
 
 
-class WebOSPictureSelect(CoordinatorEntity[WebOSSettingsCoordinator], SelectEntity):
+class WebOSSelect(CoordinatorEntity[WebOSSettingsCoordinator], SelectEntity):
     _attr_has_entity_name = True
+    _key: str
 
-    def __init__(self, coordinator: WebOSSettingsCoordinator, key: str, name: str) -> None:
+    def __init__(self, coordinator: WebOSSettingsCoordinator) -> None:
         super().__init__(coordinator)
-        self._key = key
-        self._attr_name = name
-        self._attr_unique_id = f"{coordinator.tv_entity}_{key}"
+        self._attr_unique_id = f"{coordinator.tv_entity}_{self._key}"
 
     @property
     def device_info(self):
@@ -33,29 +32,28 @@ class WebOSPictureSelect(CoordinatorEntity[WebOSSettingsCoordinator], SelectEnti
     def current_option(self) -> str | None:
         return self.coordinator.data.get(self._key)
 
-    @property
-    def options(self) -> list[str]:
-        return self.coordinator.get_visible_options(self._key)
-
     async def async_select_option(self, option: str) -> None:
         await self.coordinator.async_set_picture({self._key: option})
 
 
-class WebOSSoundSelect(CoordinatorEntity[WebOSSettingsCoordinator], SelectEntity):
-    _attr_has_entity_name = True
+class WebOSPictureModeSelect(WebOSSelect):
+    _attr_name = "Picture Mode"
+    _key = "pictureMode"
+
+    @property
+    def options(self) -> list[str]:
+        return self.coordinator.picture_modes
+
+
+class WebOSPeakBrightnessSelect(WebOSSelect):
+    _attr_name = "Peak Brightness"
+    _key = "peakBrightness"
+    _attr_options = ["off", "low", "medium", "high"]
+
+
+class WebOSSoundSelect(WebOSSelect):
     _attr_name = "Sound Output"
-
-    def __init__(self, coordinator: WebOSSettingsCoordinator) -> None:
-        super().__init__(coordinator)
-        self._attr_unique_id = f"{coordinator.tv_entity}_soundOutput"
-
-    @property
-    def device_info(self):
-        return self.coordinator.device_info
-
-    @property
-    def current_option(self) -> str | None:
-        return self.coordinator.data.get("soundOutput")
+    _key = "soundOutput"
 
     @property
     def options(self) -> list[str]:
