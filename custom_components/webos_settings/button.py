@@ -30,5 +30,9 @@ class WebOSServiceMenu(CoordinatorEntity[WebOSSettingsCoordinator], ButtonEntity
     def device_info(self):
         return self.coordinator.device_info
 
+    @property
+    def available(self) -> bool:
+        return self.coordinator.available
+
     async def async_press(self) -> None:
         await self.coordinator.async_open_service_menu(self._ir_key)

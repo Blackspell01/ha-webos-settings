@@ -24,6 +24,10 @@ class WebOSEyeComfort(CoordinatorEntity[WebOSSettingsCoordinator], SwitchEntity)
         return self.coordinator.device_info
 
     @property
+    def available(self) -> bool:
+        return self.coordinator.available
+
+    @property
     def is_on(self) -> bool:
         return self.coordinator.data.get("eyeComfortMode") == "on"
 

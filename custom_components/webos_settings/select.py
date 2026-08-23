@@ -29,6 +29,10 @@ class WebOSSelect(CoordinatorEntity[WebOSSettingsCoordinator], SelectEntity):
         return self.coordinator.device_info
 
     @property
+    def available(self) -> bool:
+        return self.coordinator.available
+
+    @property
     def current_option(self) -> str | None:
         return self.coordinator.data.get(self._key)
 

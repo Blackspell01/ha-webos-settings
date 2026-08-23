@@ -68,6 +68,10 @@ class WebOSSettingsCoordinator(DataUpdateCoordinator[dict]):
         return None
 
     @property
+    def available(self) -> bool:
+        return bool(self.data)
+
+    @property
     def device_info(self) -> DeviceInfo | None:
         entry = er.async_get(self.hass).async_get(self.tv_entity)
         if entry is None or entry.device_id is None:
@@ -79,6 +83,10 @@ class WebOSSettingsCoordinator(DataUpdateCoordinator[dict]):
         )
 
     async def _async_update_data(self) -> dict:
+        tv = self.hass.states.get(self.tv_entity)
+        if tv is None or tv.state != "on":
+            return {}
+
         client = self._get_client()
         if client is None:
             return self.data

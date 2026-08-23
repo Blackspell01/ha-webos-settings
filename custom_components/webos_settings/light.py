@@ -26,6 +26,10 @@ class WebOSBacklight(CoordinatorEntity[WebOSSettingsCoordinator], LightEntity):
         return self.coordinator.device_info
 
     @property
+    def available(self) -> bool:
+        return self.coordinator.available
+
+    @property
     def is_on(self) -> bool:
         return int(self.coordinator.data.get("backlight", 0)) > 0
 
